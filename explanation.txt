@@ -1,0 +1,49 @@
+Comprendiendo a Aurora: Tu Asistente de IA de Solarity
+
+**¿Qué es Aurora?**
+
+Aurora es un asistente avanzado de IA creado para Solarity. Su trabajo principal es ayudarte a encontrar información y obtener respuestas a tus preguntas basándose en los documentos internos de Solarity, principalmente PDFs. Piensa en Aurora como un motor de búsqueda súper inteligente combinado con un experto servicial que puede explicar las cosas claramente.
+
+**¿Qué hace Aurora?**
+
+En lugar de que tengas que buscar manualmente en innumerables documentos, simplemente puedes hacerle una pregunta a Aurora. Entonces, Aurora:
+1.  Entenderá lo que estás preguntando.
+2.  Buscará en su conocimiento, que se construye a partir de los documentos de la empresa.
+3.  Te proporcionará una respuesta clara, relevante y bien estructurada.
+
+**¿Cómo aprende Aurora de nuestros documentos?**
+
+Aurora no solo lee documentos como un humano; los procesa de una manera especial para construir una "base de conocimiento":
+
+1.  **Leyendo los PDFs:** Primero, Aurora toma todos los informes en PDF y otros documentos que le proporcionamos. Utiliza herramientas especiales para extraer cuidadosamente todo el texto, las tablas e incluso información sobre las imágenes de estos archivos. Descompone los documentos largos en piezas más pequeñas y manejables.
+
+2.  **Creando Resúmenes Inteligentes:** Por cada pieza de información extraída, Aurora utiliza una potente IA (de AWS Bedrock) para crear un resumen detallado. No es solo una breve descripción general; es un resumen completo que incluye:
+    *   Temas y secciones principales.
+    *   Detalles de las tablas, como qué significa cada fila y columna.
+    *   Números específicos, fechas y mediciones, junto con su contexto (por ejemplo, "El voltaje fue de 620V, medido en el módulo X, lo cual está dentro del rango aceptable").
+
+3.  **Organizando para una Búsqueda Rápida (La "Base de Conocimiento"):**
+    *   **Comprendiendo el Significado:** Estos resúmenes inteligentes se convierten luego en un formato numérico especial llamado "embeddings". Este formato ayuda a la IA a comprender el *significado* del texto, no solo las palabras.
+    *   **Una Biblioteca Especial:** Estos "códigos de significado" se almacenan en una base de datos altamente eficiente (un almacén de vectores Chroma). Esta base de datos es como una biblioteca organizada por tema y significado, lo que permite a Aurora encontrar rápidamente información relevante incluso si no utilizas exactamente las mismas palabras clave.
+
+**¿Cómo responde Aurora a tus preguntas?**
+
+Cuando le preguntas algo a Aurora:
+
+1.  **Comprendiendo Mejor Tu Pregunta:** Primero, Aurora utiliza una IA para reformular tu pregunta. Intenta hacerla más directa y enfocada, lo que ayuda a encontrar la mejor información. Por ejemplo, si preguntas, "Háblame de los problemas en el proyecto Arcos Dorados del pasado octubre", Aurora podría reformular esto internamente a algo como "Problemas proyecto Arcos Dorados octubre 2024".
+
+2.  **Buscando en su Conocimiento:** Aurora luego toma esta pregunta refinada y busca en su "biblioteca de significados" especial (el almacén de vectores) los resúmenes que están más estrechamente relacionados con lo que preguntaste.
+
+3.  **Elaborando una Respuesta Clara:** Una vez que ha encontrado los resúmenes más relevantes, Aurora (otro modelo de IA) utiliza esta información para construir una respuesta para ti. Está programada para:
+    *   Ser formal, educada y servicial (como un asistente de Solarity).
+    *   Utilizar la información que encontró para responder directamente a tu pregunta.
+    *   Organizar la respuesta de manera lógica, quizás usando viñetas si eso la hace más clara.
+
+**¿Qué hace inteligente a Aurora?**
+
+*   **IA Avanzada:** Utiliza modelos de IA de última generación de Amazon Web Services (AWS Bedrock) para comprender texto, resumir y generar respuestas.
+*   **Comprensión Contextual (RAG):** No solo adivina las respuestas. Primero *recupera* información relevante de tus documentos y *luego* genera una respuesta basada en esa información. Esta es una técnica poderosa llamada Generación Aumentada por Recuperación (RAG, por sus siglas en inglés).
+*   **Memoria Conversacional:** Aurora puede recordar las últimas cosas de las que hablaron. Si haces una pregunta de seguimiento, podría responderla utilizando esta memoria reciente sin necesidad de buscar en todos los documentos nuevamente, haciendo que la conversación fluya de manera más natural.
+*   **Enfoque en la Relevancia:** Todo el proceso está diseñado para encontrar y presentar la información más relevante de una gran colección de documentos, ahorrándote tiempo y esfuerzo.
+
+Todo el sistema es gestionado por un script de Python (`version_full.py`) y tú interactúas con él a través de una sencilla interfaz de chat web (construida con Streamlit).
